@@ -287,7 +287,7 @@ namespace MorePrecepts
                 // Replace it with:
                 // .. TryFindChairOrSpot_Hook(ingestibleProperties.chairSearchRadius, pawn) ..
                 // Log.Message("T:" + i + ":" + codes[i].opcode + "::" + (codes[i].operand != null ? codes[i].operand.ToString() : codes[i].operand));
-                if(codes[i].opcode == OpCodes.Ldfld && codes[i].operand.ToString() == "System.Single chairSearchRadius")
+                if(codes[i].opcode == OpCodes.Ldfld && codes[i].operand is FieldInfo field && field.Name == "chairSearchRadius")
                 {
                     codes.Insert(i+1, new CodeInstruction(OpCodes.Ldarg_0));
                     codes.Insert(i+2, new CodeInstruction(OpCodes.Call, typeof(Toils_Ingest_Patch).GetMethod(nameof(TryFindChairOrSpot_Hook))));
