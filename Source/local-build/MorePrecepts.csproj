@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Workspace build overlay: compiles upstream's root (1.6) source tree for RimWorld 1.7. -->
+  <PropertyGroup>
+    <AssemblyName>MorePrecepts</AssemblyName>
+    <RootNamespace>MorePrecepts</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UpstreamSource>..\</UpstreamSource>
+    <ModStageExclude>$(ModRoot)1.3\**;$(ModRoot)1.4\**;$(ModRoot)1.5\**</ModStageExclude>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(UpstreamSource)*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" PrivateAssets="all" />
+    <Publicize Include="Assembly-CSharp" IncludeCompilerGeneratedMembers="false" IncludeVirtualMembers="false" />
+  </ItemGroup>
+</Project>
