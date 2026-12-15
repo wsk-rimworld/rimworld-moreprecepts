@@ -579,7 +579,7 @@ Note that the teetotaler trait (DrugDesire < 0) still prevents alcohol.
                 // T:170:callvirt::Boolean get_IsDrug()
                 // T:171:brtrue.s::System.Reflection.Emit.Label
                 if(codes[i].opcode == OpCodes.Ldarg_0 && i + 6 < codes.Count
-                    && codes[i+1].opcode == OpCodes.Ldfld && codes[i+1].operand.ToString() == "System.Boolean allowDrug"
+                    && codes[i+1].opcode == OpCodes.Ldfld && codes[i+1].operand is FieldInfo field && field.Name == "allowDrug"
                     && codes[i+2].opcode == OpCodes.Brtrue_S
                     && codes[i+5].opcode == OpCodes.Callvirt && codes[i+5].operand.ToString() == "Boolean get_IsDrug()")
                 {
